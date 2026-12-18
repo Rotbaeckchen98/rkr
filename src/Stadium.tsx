@@ -24,10 +24,8 @@ function Scene({
 }) {
   const { camera, size } = useThree();
   const controls = useRef<React.ComponentRef<typeof OrbitControls>>(null);
-  const roof = useRef<T.MeshStandardMaterial>(null!);
-  const details = useMemo(() => architecture(), []);
-  const canopy = useMemo(() => architecture(true), []);
-  const blocks = useMemo(() => stands(j.block), []),
+  const details = useMemo(architecture, []);
+  const blocks = useMemo(stands, []),
     floor = useMemo(ground, []);
   const gold = useRef<T.MeshStandardMaterial>(null!);
   const dot = useRef<T.Mesh>(null!);
@@ -63,7 +61,6 @@ function Scene({
   useEffect(
     () => () => {
       details.dispose();
-      canopy.dispose();
       floor.dispose();
       tube.dispose();
       outline.dispose();
@@ -102,13 +99,6 @@ function Scene({
   useFrame((_, dt) => {
     const time = (age.current += Math.min(0.06, dt));
     const f = flight.current;
-    const opacity = action.startsWith("reset")
-      ? 1
-      : action === "auto" && !reduced
-        ? 1 - T.MathUtils.smoothstep(time - start.current, 0, 1.05)
-        : 0;
-    roof.current.opacity = opacity;
-    roof.current.visible = opacity > 0.01;
     if (f) {
       const t = reduced
         ? 1
@@ -161,14 +151,6 @@ function Scene({
       </mesh>
       <mesh geometry={details}>
         <meshStandardMaterial vertexColors />
-      </mesh>
-      <mesh geometry={canopy}>
-        <meshStandardMaterial
-          ref={roof}
-          transparent
-          vertexColors
-          depthWrite={false}
-        />
       </mesh>
       {Object.entries(blocks).map(([id, g]) => (
         <mesh key={id} name={"Block " + id} geometry={g}>
@@ -282,7 +264,7 @@ export default function Stadium({ j }: { j: Job }) {
         </button>
         <button
           aria-label="Übersicht"
-          title="Übersicht mit Dach"
+          title="Stadionübersicht"
           onClick={() => set("reset" + Date.now())}
         >
           <RotateCcw />

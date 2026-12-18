@@ -44,4 +44,4 @@ Die vier [QR-Testkarten](Testkarten.svg) auf einem zweiten Bildschirm öffnen od
 
 ## Orientierung an der VIP-Brücke
 
-Alle Wege starten auf Bodenhöhe unter der Brücke zwischen VIP-Gebäude und Haupttribüne. „Start“ vergrößert beide Aufgänge. Der runde Pfeil zeigt das Stadion mit Dach, das Fadenkreuz wieder den Zielblock. Nord- und Südtreppe sind Richtungsbezeichnungen im Prototyp. Die angenommene Zuordnung ist Nordtreppe für 043 und 044 sowie Südtreppe für 042 und 045.
+Alle Wege starten auf Bodenhöhe unter der Brücke zwischen VIP-Gebäude und Haupttribüne. „Start“ vergrößert beide Aufgänge. Der runde Pfeil zeigt die Stadionübersicht, das Fadenkreuz wieder den Zielblock. Nord- und Südtreppe sind Richtungsbezeichnungen im Prototyp. Die angenommene Zuordnung ist Nordtreppe für 043 und 044 sowie Südtreppe für 042 und 045.

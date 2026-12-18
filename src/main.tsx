@@ -16,10 +16,12 @@ import {
   Paintbrush,
   Layers,
   ChevronRight,
+  ChartNoAxesColumn,
   Footprints,
   RotateCcw,
 } from "lucide-react";
 import jobs from "./jobs.json";
+import Plan from "./Plan";
 import Hero from "./Hero";
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
@@ -31,7 +33,11 @@ function currentPath() {
   return path.startsWith(base + "/") ? path.slice(base.length) : path;
 }
 function go(path = "/") {
-  history.pushState(null, "", base + path);
+  history.pushState(
+    { fromAdmin: currentPath().replace(/\/$/, "") === "/admin" },
+    "",
+    base + path,
+  );
   window.dispatchEvent(new PopStateEvent("popstate"));
 }
 function Scanner({ close }: { close: () => void }) {
@@ -128,9 +134,7 @@ function Home({ invalid }: { invalid: boolean }) {
       </div>
       <section className="panel landing">
         <Hero />
-        <h1>
-          Danke für deine Mithilfe!
-        </h1>
+        <h1>Danke für deine Mithilfe!</h1>
         <p>Scanne deine Jobkarte oder gib deine Jobkartennummer ein.</p>
         <button className="primary" onClick={() => setScan(true)}>
           <Camera />
@@ -175,6 +179,13 @@ function Home({ invalid }: { invalid: boolean }) {
           ))}
         </div>
       </div>
+      <a
+        className="self-center flex items-center gap-2 text-sm font-semibold text-slate-600 py-2"
+        href={base + "/admin/"}
+      >
+        <ChartNoAxesColumn size={18} />
+        Adminübersicht
+      </a>
       {scan && <Scanner close={() => setScan(false)} />}
     </main>
   );
@@ -186,15 +197,119 @@ const icons: Record<string, typeof Shovel> = {
   Tuch: Layers,
   Müllsack: Trash2,
 };
-function Card({ j }: { j: Job }) {
-  const key = "stadionclean:" + j.id;
-  const [state, set] = useState<{ checks: number[]; done: boolean }>(
-    () =>
-      JSON.parse(localStorage.getItem(key) || "null") || {
-        checks: [],
-        done: false,
-      },
+type Progress = { checks: number[]; done: boolean };
+function readProgress(id: string): Progress {
+  const saved = localStorage.getItem("stadionclean:" + id);
+  return saved ? JSON.parse(saved) : { checks: [], done: false };
+}
+function loadJobs() {
+  return jobs.map((job) => ({ ...job, ...readProgress(job.id) }));
+}
+function Admin() {
+  const [cards, update] = useState(loadJobs);
+  useEffect(() => {
+    const refresh = () => update(loadJobs());
+    window.addEventListener("storage", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, []);
+  const finished = cards.filter((card) => card.done).length;
+  const active = cards.filter(
+    (card) => !card.done && card.checks.length > 0,
+  ).length;
+  const checked = cards.reduce((sum, card) => sum + card.checks.length, 0);
+  const total = cards.reduce((sum, card) => sum + card.tasks.length, 0);
+  return (
+    <main className="job admin">
+      <header>
+        <button aria-label="Zur Startseite" onClick={() => go()}>
+          <ArrowLeft />
+        </button>
+        Adminübersicht
+      </header>
+      <section className="panel">
+        <h1>Reinigungsfortschritt</h1>
+        <div className="flex items-baseline gap-3 mt-4">
+          <strong className="text-4xl text-blue-600">
+            {Math.round((100 * checked) / total)} %
+          </strong>
+          <p>
+            {checked} von {total} Aufgaben
+          </p>
+        </div>
+        <progress aria-label="Erledigte Aufgaben" value={checked} max={total} />
+        <div className="grid grid-cols-3 text-center divide-x divide-slate-200 mt-2 text-xs sm:text-sm text-slate-600">
+          {[
+            [cards.length - finished - active, "Offen"],
+            [active, "In Arbeit"],
+            [finished, "Abgeschlossen"],
+          ].map(([count, label]) => (
+            <div key={label}>
+              <strong className="block text-xl text-slate-900">{count}</strong>
+              {label}
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="panel">
+        <h2>Jobkarten</h2>
+        <p className="text-sm">
+          {finished} von {cards.length} abgeschlossen
+        </p>
+        {cards.map((card) => (
+          <button
+            key={card.id}
+            className="admin-row"
+            onClick={() => go("/job/" + card.id)}
+          >
+            <div className="flex items-center gap-1">
+              <strong>Block {card.block}</strong>
+              <span className="text-sm text-slate-500">#{card.id}</span>
+              <small
+                className={
+                  card.done
+                    ? "done"
+                    : card.checks.length
+                      ? "working"
+                      : "pending"
+                }
+              >
+                {card.done
+                  ? "Abgeschlossen"
+                  : card.checks.length
+                    ? "In Arbeit"
+                    : "Offen"}
+              </small>
+              <ChevronRight size={16} />
+            </div>
+            <div className="flex justify-between text-sm text-slate-500 mt-1">
+              <span>{card.section}</span>
+              <span>
+                {card.checks.length}/{card.tasks.length} Aufgaben
+              </span>
+            </div>
+            <progress
+              aria-label={"Aufgaben Block " + card.block}
+              max={card.tasks.length}
+              value={card.checks.length}
+            />
+          </button>
+        ))}
+      </section>
+      <p className="text-center text-sm">
+        Die Übersicht zeigt nur den Fortschritt aus diesem Browser.
+      </p>
+    </main>
   );
+}
+function Card({ j }: { j: Job }) {
+  const [flat, setFlat] = useState(false);
+  const key = "stadionclean:" + j.id;
+  const [state, set] = useState(() => readProgress(j.id));
+  const fromAdmin = history.state?.fromAdmin;
   function save(checks: number[], done = false) {
     localStorage.setItem(key, JSON.stringify({ checks, done }));
     set({ checks, done });
@@ -211,6 +326,11 @@ function Card({ j }: { j: Job }) {
           <p className="my-6">
             Ihr habt Block {j.block} erfolgreich abgeschlossen.
           </p>
+          {fromAdmin && (
+            <button className="primary" onClick={() => history.back()}>
+              Zur Adminübersicht
+            </button>
+          )}
           <button className="primary" onClick={() => go()}>
             Zur Startseite
           </button>
@@ -229,7 +349,10 @@ function Card({ j }: { j: Job }) {
   return (
     <main className="job">
       <header>
-        <button aria-label="Zurück" onClick={() => go()}>
+        <button
+          aria-label="Zurück"
+          onClick={() => (fromAdmin ? history.back() : go())}
+        >
           <ArrowLeft />
         </button>
         Jobkarte #{j.id}
@@ -255,15 +378,27 @@ function Card({ j }: { j: Job }) {
             },
           )}
         </div>
-        <Suspense
-          fallback={
-            <div className="map grid place-items-center">
-              Stadion wird geladen …
-            </div>
-          }
-        >
-          <Stadium j={j} />
-        </Suspense>
+        <div className="view-switch" role="group" aria-label="Stadionansicht">
+          <button aria-pressed={!flat} onClick={() => setFlat(false)}>
+            3D-Modell
+          </button>
+          <button aria-pressed={flat} onClick={() => setFlat(true)}>
+            2D-Blockplan
+          </button>
+        </div>
+        {flat ? (
+          <Plan j={j} />
+        ) : (
+          <Suspense
+            fallback={
+              <div className="map grid place-items-center">
+                Stadion wird geladen …
+              </div>
+            }
+          >
+            <Stadium j={j} />
+          </Suspense>
+        )}
       </section>
       <section className="panel">
         <h2>Das benötigt ihr</h2>
@@ -363,6 +498,7 @@ function App() {
     window.addEventListener("popstate", change);
     return () => window.removeEventListener("popstate", change);
   }, []);
+  if (path === "/admin" || path === "/admin/") return <Admin />;
   const job = jobs.find((j) => path.replace(/\/$/, "") === "/job/" + j.id);
   return job ? <Card j={job} key={job.id} /> : <Home invalid={path !== "/"} />;
 }

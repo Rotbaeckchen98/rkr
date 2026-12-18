@@ -1,32 +1,6 @@
 import * as T from "three";
-// Clockwise from the north stand. Coordinates in the horizontal XZ plane.
-const sectors = [
-  ["6 8", "5a 5b 7a 7b"],
-  ["10 12", "9 11"],
-  ["14 16 18 20", "15a 15b 17a 17b 17c 19a 19b"],
-  ["22 24", "21 23"],
-  ["26 28", "25 27 29a"],
-  ["30 32", "31 33"],
-  ["34 36 38 40 42", "35 37 39 41 43"],
-  ["2 4", "1a 1b 3a 3b"],
-];
-export function ring(r: number) {
-  const x = 40 + r,
-    z = 60 + r,
-    a = 17 + r * 0.42,
-    b = 34 + r * 0.42;
-  return [
-    [-a, -z],
-    [a, -z],
-    [x, -b],
-    [x, b],
-    [a, z],
-    [-a, z],
-    [-x, b],
-    [-x, -b],
-  ];
-}
-export function stands(target: string) {
+import { ring, sectors } from "./layout";
+export function stands() {
   const blocks: Record<string, T.BufferGeometry> = {};
   sectors.forEach((levels, s) =>
     levels.forEach((list, l) => {
@@ -70,24 +44,8 @@ export function stands(target: string) {
         for (let i = 0; i < rows; i++) {
           const r = start + i * 1.2,
             y = base + i * 0.69;
-          strip(
-            r,
-            r,
-            y - 0.69,
-            y,
-            gap,
-            1 - gap,
-            id === target ? "#ffffff" : "#a83f4c",
-          );
-          strip(
-            r,
-            r + 1.2,
-            y,
-            y,
-            gap,
-            1 - gap,
-            id === target ? "#ffffff" : i % 2 ? "#de6970" : "#cf515e",
-          );
+          strip(r, r, y - 0.69, y, gap, 1 - gap, "#cbd6e4");
+          strip(r, r + 1.2, y, y, gap, 1 - gap, i % 2 ? "#eef3f8" : "#ffffff");
           for (const u of [gap, 1 - gap])
             face(
               [
@@ -105,20 +63,7 @@ export function stands(target: string) {
         const end = start + rows * 1.2,
           top = base + (rows - 1) * 0.69;
         strip(end, end, top, 0, 0, 1, "#d6dfec");
-        if (!l) {
-          for (let i = 0; i < 6; i++)
-            strip(
-              end + 0.06,
-              end + 0.06,
-              top - 1,
-              1,
-              i / 6 + 0.014,
-              (i + 1) / 6 - 0.014,
-              "#8296ab",
-            );
-          strip(end + 0.1, end + 0.1, top * 0.6, top * 0.48, 0, 1, "#e3ebf5");
-          strip(end + 0.15, end + 0.15, 4, 0, 0.35, 0.65, "#536582");
-        } else {
+        if (l) {
           strip(end, end + 2, top - 0.5, top - 0.5, 0, 1, "#8293ac");
           strip(3.55, 3.55, 3.85, 1.8, 0.34, 0.66, "#536581");
           strip(3.55, 6.1, 3.85, 3.85, 0.34, 0.66, "#edf2f9");
@@ -167,7 +112,7 @@ export function ground() {
   polygon(0.2);
   c.fillStyle = "#dadfe7";
   c.fill();
-  c.fillStyle = "#bf7766";
+  c.fillStyle = "#cda698";
   c.strokeStyle = "#ffffff91";
   c.lineWidth = 0.16;
   for (let i = 0; i < 6; i++) {

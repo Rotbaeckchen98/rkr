@@ -44,7 +44,7 @@ try {
       await shot("bridge");
       await p.tap('[aria-label="Übersicht"]');
       await p.waitForTimeout(1450);
-      await shot("roof");
+      await shot("overview");
     }
     await p.tap('[aria-label="Vollbild"]');
     await p.tap('[aria-label="Übersicht"]');
