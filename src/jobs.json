@@ -1,0 +1,127 @@
+[
+  {
+    "id": "042",
+    "block": "28",
+    "section": "Südkurve",
+    "level": "Oberrang",
+    "steps": ["Südtreppe", "Zur Südkurve"],
+    "helpers": 6,
+    "title": "Tribüne reinigen",
+    "tasks": [
+      "Müll einsammeln",
+      "Sitzschalen reinigen",
+      "Treppen und Laufwege kehren",
+      "Festsitzende Verschmutzungen entfernen"
+    ],
+    "materials": { "Besen": 3, "Schaufel": 2, "Spachtel": 1 },
+    "route": [
+      [-78, 1, 0],
+      [-78, 1, 16],
+      [-78, 5.5, 30],
+      [-78, 10, 44],
+      [-71, 10, 49],
+      [-49, 10, 72],
+      [-30, 10, 91],
+      [-26, 10, 92],
+      [-15, 10, 92],
+      [-14, 17, 87],
+      [-14, 15, 80]
+    ],
+    "camera": [-185, 355, 114],
+    "target": [-10, 0, 6]
+  },
+  {
+    "id": "043",
+    "block": "8",
+    "section": "Nordkurve",
+    "level": "Oberrang",
+    "steps": ["Nordtreppe", "Zur Nordkurve"],
+    "helpers": 8,
+    "title": "Sitzreihen reinigen",
+    "tasks": [
+      "Becher einsammeln",
+      "Sitze abwischen",
+      "Reihen auskehren",
+      "Müllsäcke verschließen"
+    ],
+    "materials": { "Besen": 4, "Tuch": 4, "Müllsack": 8 },
+    "route": [
+      [-78, 1, 0],
+      [-78, 1, -16],
+      [-78, 5.5, -30],
+      [-78, 10, -44],
+      [-71, 10, -49],
+      [-49, 10, -72],
+      [-30, 10, -91],
+      [-15, 10, -92],
+      [0, 10, -92],
+      [12, 10, -92],
+      [14, 17, -87],
+      [14, 15, -80]
+    ],
+    "camera": [-190, 355, -96],
+    "target": [-10, 0, -6]
+  },
+  {
+    "id": "044",
+    "block": "17b",
+    "section": "Gegentribüne",
+    "level": "Unterrang",
+    "steps": ["Nordtreppe", "Zum Unterrang"],
+    "helpers": 4,
+    "title": "Laufwege kehren",
+    "tasks": ["Flaschen sammeln", "Stufen kehren", "Abfälle aufnehmen"],
+    "materials": { "Besen": 2, "Schaufel": 2, "Müllsack": 4 },
+    "route": [
+      [-78, 1, 0],
+      [-78, 1, -16],
+      [-78, 5.5, -30],
+      [-78, 10, -44],
+      [-71, 10, -49],
+      [-49, 10, -72],
+      [-30, 10, -91],
+      [0, 10, -92],
+      [30, 10, -91],
+      [54, 10, -68],
+      [72, 10, -46],
+      [72, 10, -15],
+      [72, 10, 0],
+      [66, 8, 0],
+      [53, 7, 0],
+      [47, 6, 0]
+    ],
+    "camera": [-156, 430, -48],
+    "target": [-12, 0, -5]
+  },
+  {
+    "id": "045",
+    "block": "38",
+    "section": "Haupttribüne",
+    "level": "Oberrang",
+    "steps": ["Südtreppe", "Zum Oberrang"],
+    "helpers": 10,
+    "title": "Haupttribüne säubern",
+    "tasks": [
+      "Abfall einsammeln",
+      "Sitzschalen abwischen",
+      "Kaugummi entfernen",
+      "Aufgänge kehren"
+    ],
+    "materials": { "Besen": 4, "Tuch": 4, "Spachtel": 2 },
+    "route": [
+      [-78, 1, 0],
+      [-78, 1, 16],
+      [-78, 5.5, 30],
+      [-78, 10, 44],
+      [-71, 10, 45],
+      [-72, 10, 38],
+      [-72, 10, 18],
+      [-72, 10, 5],
+      [-71, 10, 0],
+      [-66, 20, 0],
+      [-60, 19, 0]
+    ],
+    "camera": [-205, 315, 38],
+    "target": [-18, 0, 0]
+  }
+]
