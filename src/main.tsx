@@ -25,8 +25,13 @@ import "@fontsource-variable/inter/index.css";
 import "./style.css";
 export type Job = (typeof jobs)[number];
 const Stadium = lazy(() => import("./Stadium"));
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+function currentPath() {
+  const path = location.pathname;
+  return path.startsWith(base + "/") ? path.slice(base.length) : path;
+}
 function go(path = "/") {
-  history.pushState(null, "", path);
+  history.pushState(null, "", base + path);
   window.dispatchEvent(new PopStateEvent("popstate"));
 }
 function Scanner({ close }: { close: () => void }) {
@@ -63,7 +68,7 @@ function Scanner({ close }: { close: () => void }) {
             const id = result.data
               .trim()
               .match(
-                /^(?:(?:https?:\/\/[^/]+)?\/job\/)?(\d{3})\/?(?:[?#].*)?$/,
+                /^(?:(?:https?:\/\/[^/]+)?(?:\/rkr)?\/job\/)?(\d{3})\/?(?:[?#].*)?$/,
               )?.[1];
             if (jobs.some((j) => j.id === id)) return go("/job/" + id);
             message("Unbekannter QR-Code. Bitte erneut versuchen.");
@@ -164,7 +169,7 @@ function Home({ invalid }: { invalid: boolean }) {
         Beispieljobkarten
         <div className="flex gap-2 justify-center mt-3">
           {jobs.map((j) => (
-            <a href={"/job/" + j.id} key={j.id}>
+            <a href={base + "/job/" + j.id} key={j.id}>
               #{j.id}
             </a>
           ))}
@@ -349,10 +354,10 @@ function Card({ j }: { j: Job }) {
   );
 }
 function App() {
-  const [path, update] = useState(location.pathname);
+  const [path, update] = useState(currentPath);
   useEffect(() => {
     const change = () => {
-      update(location.pathname);
+      update(currentPath());
       window.scrollTo(0, 0);
     };
     window.addEventListener("popstate", change);

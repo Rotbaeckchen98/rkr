@@ -1,4 +1,4 @@
-# StadionClean
+# RK 2027 Nürnberg
 
 Mobiler Prototyp für freiwillige Reinigungsteams im Max-Morlock-Stadion Nürnberg.
 
@@ -11,16 +11,22 @@ npm ci
 npm run dev
 ```
 
-[Startseite öffnen](http://localhost:5173/). Für die Produktionsversion mit `npm run build` den Ordner `dist` erstellen. Mit `npm run preview` lokal prüfen. Beim Hosting unbekannte Pfade wie `/job/042` auf `index.html` umleiten.
+[Startseite öffnen](http://localhost:5173/). Für die Produktionsversion mit `npm run build` den Ordner `dist` erstellen. Mit `npm run preview` lokal prüfen. Für Hosting am Domain-Stamm unbekannte Pfade wie `/job/042` auf `index.html` umleiten.
+
+## GitHub Pages
+
+In [Settings → Pages](https://github.com/Rotbaeckchen98/rkr/settings/pages) unter „Build and deployment“ die Quelle „GitHub Actions“ wählen. Nach dem Push auf `main` erstellt der Workflow die Seite automatisch. Unter „Actions → GitHub Pages → Run workflow“ lässt sich der Vorgang erneut starten.
+
+Die [Demo](https://rotbaeckchen98.github.io/rkr/) läuft unter `/rkr/`. Der Befehl `npm run build:pages` legt für jede Karte einen eigenen Verzeichnisindex in `dist/job/` an. Dadurch funktionieren Direktlinks auf statischem Hosting. Für die lokale Vorschau dieses Builds `npm run preview -- --base=/rkr/` verwenden.
 
 ## Jobkarten
 
 | Nummer | Block | Bereich | Team |
 | --- | --- | --- | --- |
-| [042](/job/042) | 28 | Südkurve · Oberrang | 6 |
-| [043](/job/043) | 8 | Nordkurve · Oberrang | 8 |
-| [044](/job/044) | 17b | Gegentribüne · Unterrang | 4 |
-| [045](/job/045) | 38 | Haupttribüne · Oberrang | 10 |
+| [042](https://rotbaeckchen98.github.io/rkr/job/042/) | 28 | Südkurve · Oberrang | 6 |
+| [043](https://rotbaeckchen98.github.io/rkr/job/043/) | 8 | Nordkurve · Oberrang | 8 |
+| [044](https://rotbaeckchen98.github.io/rkr/job/044/) | 17b | Gegentribüne · Unterrang | 4 |
+| [045](https://rotbaeckchen98.github.io/rkr/job/045/) | 38 | Haupttribüne · Oberrang | 10 |
 
 Für QR-Codes eignen sich die dreistellige Nummer, der Pfad oder die vollständige Jobkarten-URL. Die Kamera benötigt eine Freigabe und HTTPS oder localhost. Für den Handytest die App über HTTPS bereitstellen. Die Verarbeitung der Kamerabilder erfolgt im Browser.
 

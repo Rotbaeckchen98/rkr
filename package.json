@@ -6,7 +6,8 @@
     "test": "node test.mjs && node gestures.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:pages": "npm run build -- --base=/rkr/ && node scripts/pages.mjs"
   },
   "keywords": [],
   "author": "",
@@ -22,16 +23,16 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "prettier": "^3.10.3",
-    "typescript": "^7.1.2",
-    "vite": "^8.4.4",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
     "qrcode": "^1.5.4",
-    "@tailwindcss/vite": "^4.3.5",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   },
   "private": true
 }

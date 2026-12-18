@@ -11,7 +11,7 @@ try {
     hasTouch: true,
     isMobile: true,
   });
-  const url = "http://localhost:5173";
+  const url = process.env.TEST_URL || "http://localhost:5173";
   p.setDefaultTimeout(20000);
   p.on("pageerror", (e) => console.log(e.message));
   p.on("console", (m) => {
@@ -27,6 +27,10 @@ try {
   for (const id of ["042", "043", "044", "045"]) {
     if (id !== "042") await p.goto(url + "/job/" + id);
     await p.waitForSelector("canvas");
+    assert.equal(
+      new URL(p.url()).pathname.replace(/\/$/, ""),
+      new URL(url).pathname.replace(/\/$/, "") + "/job/" + id,
+    );
     await p.waitForTimeout(3200);
     await shot(id);
     assert.equal(
@@ -56,7 +60,8 @@ try {
   await p.reload();
   await p.waitForSelector(".done");
   await p.click(".job>button:last-of-type");
-  await p.goto(url);
+  await p.click('[aria-label="Zurück"]');
+  assert.equal(p.url(), url + "/");
   await p.setViewportSize({ width: 1280, height: 900 });
   await shot("desktop");
   await p.evaluate(
